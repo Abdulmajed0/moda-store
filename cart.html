@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سلة التسوق — MODA</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <button class="header__menu-btn" id="menuBtn" aria-label="فتح القائمة">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="index.html" class="header__logo">
+        <span class="logo-mark">M</span>
+        <span class="logo-text">MODA</span>
+      </a>
+      <nav class="header__nav" id="mainNav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">الرئيسية</a></li>
+          <li><a href="products.html" class="nav__link">المنتجات</a></li>
+          <li><a href="products.html?sale=1" class="nav__link">العروض</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <a href="cart.html" class="action-btn cart-btn active" aria-label="السلة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CART PAGE -->
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="index.html">الرئيسية</a>
+        <span>›</span>
+        <span>سلة التسوق</span>
+      </nav>
+      <h1>سلة التسوق</h1>
+    </div>
+  </div>
+
+  <div class="cart-layout container" id="cartLayout">
+    <!-- Filled by JS -->
+  </div>
+
+  <!-- SUGGESTED PRODUCTS -->
+  <section class="section" id="suggestedSection" style="display:none">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">أضف إلى طلبك</span>
+        <h2 class="section-title">قد يعجبك</h2>
+      </div>
+      <div class="products-grid" id="suggestedGrid"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="header__logo">
+          <span class="logo-mark">M</span>
+          <span class="logo-text">MODA</span>
+        </a>
+        <p>وجهتك الأولى للأزياء الراقية.</p>
+      </div>
+      <div class="footer__col">
+        <h4>مساعدة</h4>
+        <ul>
+          <li><a href="#">سياسة الإرجاع</a></li>
+          <li><a href="#">الشحن والتوصيل</a></li>
+          <li><a href="#">تواصل معنا</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 MODA. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

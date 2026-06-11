@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المنتجات — MODA</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER (same as index) -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <button class="header__menu-btn" id="menuBtn" aria-label="فتح القائمة">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="index.html" class="header__logo">
+        <span class="logo-mark">M</span>
+        <span class="logo-text">MODA</span>
+      </a>
+      <nav class="header__nav" id="mainNav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">الرئيسية</a></li>
+          <li class="nav__item--dropdown">
+            <a href="products.html" class="nav__link active">المنتجات <svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></a>
+            <ul class="nav__dropdown">
+              <li><a href="products.html?cat=clothing">ملابس</a></li>
+              <li><a href="products.html?cat=shoes">أحذية</a></li>
+              <li><a href="products.html?cat=accessories">إكسسوارات</a></li>
+            </ul>
+          </li>
+          <li><a href="products.html?sale=1" class="nav__link">العروض</a></li>
+          <li><a href="about.html" class="nav__link">من نحن</a></li>
+          <li><a href="contact.html" class="nav__link">تواصل معنا</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <button class="action-btn" aria-label="بحث">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <button class="action-btn" aria-label="المفضلة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <a href="cart.html" class="action-btn cart-btn" aria-label="السلة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">الرئيسية</a>
+        <span>›</span>
+        <span id="breadcrumbCurrent">جميع المنتجات</span>
+      </nav>
+      <h1 id="pageTitle">جميع المنتجات</h1>
+    </div>
+  </section>
+
+  <!-- PRODUCTS LAYOUT -->
+  <div class="products-layout container">
+
+    <!-- SIDEBAR FILTERS -->
+    <aside class="filters-sidebar" id="filtersSidebar">
+      <div class="filters-sidebar__header">
+        <h3>تصفية النتائج</h3>
+        <button class="filters-clear" id="clearFilters">مسح الكل</button>
+      </div>
+
+      <!-- Category -->
+      <div class="filter-group">
+        <h4 class="filter-group__title">القسم</h4>
+        <ul class="filter-list">
+          <li><label><input type="radio" name="cat" value="all" checked /> الكل</label></li>
+          <li><label><input type="radio" name="cat" value="clothing" /> ملابس</label></li>
+          <li><label><input type="radio" name="cat" value="shoes" /> أحذية</label></li>
+          <li><label><input type="radio" name="cat" value="accessories" /> إكسسوارات</label></li>
+        </ul>
+      </div>
+
+      <!-- Price -->
+      <div class="filter-group">
+        <h4 class="filter-group__title">نطاق السعر</h4>
+        <div class="price-range">
+          <input type="range" id="priceMax" min="0" max="2000" value="2000" step="50" />
+          <div class="price-range__labels">
+            <span>0 ر.س</span>
+            <span id="priceVal">2000 ر.س</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Size -->
+      <div class="filter-group">
+        <h4 class="filter-group__title">المقاس</h4>
+        <div class="size-chips" id="sizeFilters">
+          <button class="size-chip active" data-size="all">الكل</button>
+          <button class="size-chip" data-size="XS">XS</button>
+          <button class="size-chip" data-size="S">S</button>
+          <button class="size-chip" data-size="M">M</button>
+          <button class="size-chip" data-size="L">L</button>
+          <button class="size-chip" data-size="XL">XL</button>
+          <button class="size-chip" data-size="38">38</button>
+          <button class="size-chip" data-size="39">39</button>
+          <button class="size-chip" data-size="40">40</button>
+          <button class="size-chip" data-size="41">41</button>
+          <button class="size-chip" data-size="42">42</button>
+        </div>
+      </div>
+
+      <!-- Color -->
+      <div class="filter-group">
+        <h4 class="filter-group__title">اللون</h4>
+        <div class="color-filters" id="colorFilters">
+          <button class="color-chip active" data-color="all" style="--c:#1A1A2E" title="الكل">
+            <svg viewBox="0 0 12 12" fill="white"><path d="M2 6l3 3 5-5"/></svg>
+          </button>
+          <button class="color-chip" data-color="black" style="--c:#111" title="أسود"></button>
+          <button class="color-chip" data-color="white" style="--c:#f5f5f5;border:1px solid #ccc" title="أبيض"></button>
+          <button class="color-chip" data-color="beige" style="--c:#D4B896" title="بيج"></button>
+          <button class="color-chip" data-color="navy" style="--c:#1B2A5A" title="أزرق داكن"></button>
+          <button class="color-chip" data-color="camel" style="--c:#C19A6B" title="كاميل"></button>
+          <button class="color-chip" data-color="green" style="--c:#4A6741" title="أخضر"></button>
+        </div>
+      </div>
+
+      <!-- On Sale -->
+      <div class="filter-group">
+        <label class="toggle-label">
+          <input type="checkbox" id="onSale" />
+          <span class="toggle-switch"></span>
+          عروض فقط
+        </label>
+      </div>
+    </aside>
+
+    <!-- PRODUCTS SECTION -->
+    <div class="products-section">
+      <div class="products-toolbar">
+        <p class="products-count" id="productsCount">عرض 0 منتج</p>
+        <div class="products-toolbar__right">
+          <select class="sort-select" id="sortSelect">
+            <option value="default">الترتيب الافتراضي</option>
+            <option value="price-asc">السعر: من الأقل</option>
+            <option value="price-desc">السعر: من الأعلى</option>
+            <option value="name-asc">الاسم: أ–ي</option>
+          </select>
+          <div class="view-toggle">
+            <button class="view-btn active" id="gridView" aria-label="عرض شبكي">
+              <svg viewBox="0 0 16 16" fill="currentColor"><rect x="0" y="0" width="7" height="7"/><rect x="9" y="0" width="7" height="7"/><rect x="0" y="9" width="7" height="7"/><rect x="9" y="9" width="7" height="7"/></svg>
+            </button>
+            <button class="view-btn" id="listView" aria-label="عرض قائمة">
+              <svg viewBox="0 0 16 16" fill="currentColor"><rect x="0" y="0" width="16" height="3"/><rect x="0" y="6" width="16" height="3"/><rect x="0" y="12" width="16" height="3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- JS renders cards -->
+      </div>
+
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Filter Toggle -->
+  <button class="mobile-filter-btn" id="mobileFilterBtn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="20" y2="12"/><line x1="12" y1="18" x2="20" y2="18"/></svg>
+    الفلاتر
+  </button>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="header__logo">
+          <span class="logo-mark">M</span>
+          <span class="logo-text">MODA</span>
+        </a>
+        <p>وجهتك الأولى للأزياء الراقية والموضة العصرية.</p>
+      </div>
+      <div class="footer__col">
+        <h4>الأقسام</h4>
+        <ul>
+          <li><a href="products.html?cat=clothing">ملابس</a></li>
+          <li><a href="products.html?cat=shoes">أحذية</a></li>
+          <li><a href="products.html?cat=accessories">إكسسوارات</a></li>
+          <li><a href="products.html?sale=1">تخفيضات</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>مساعدة</h4>
+        <ul>
+          <li><a href="#">سياسة الإرجاع</a></li>
+          <li><a href="#">الشحن والتوصيل</a></li>
+          <li><a href="#">تواصل معنا</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 MODA. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

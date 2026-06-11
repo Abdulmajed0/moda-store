@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>من نحن — MODA</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    .about-hero {
+      background: var(--color-ink);
+      padding: calc(var(--header-h) + var(--space-20)) 0 var(--space-20);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80') center/cover;
+      opacity: 0.18;
+    }
+    .about-hero__content { position: relative; z-index: 1; }
+    .about-hero h1 {
+      font-family: var(--font-display);
+      font-size: var(--text-5xl);
+      color: var(--color-white);
+      margin-bottom: var(--space-4);
+    }
+    .about-hero h1 em { color: var(--color-gold); font-style: italic; }
+    .about-hero p {
+      font-size: var(--text-xl);
+      color: rgba(255,255,255,0.75);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .about-story {
+      padding: var(--space-20) 0;
+      background: var(--color-white);
+    }
+    .about-story__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-16);
+      align-items: center;
+    }
+    .about-story__img {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+    }
+    .about-story__img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+    .about-story__img:hover img { transform: scale(1.04); }
+    .about-story__text .eyebrow { margin-bottom: var(--space-3); }
+    .about-story__text h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-4xl);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: var(--space-6);
+    }
+    .about-story__text p {
+      font-size: var(--text-base);
+      color: var(--color-ink-soft);
+      line-height: 1.9;
+      margin-bottom: var(--space-4);
+    }
+
+    .about-stats {
+      background: var(--color-ink);
+      padding: var(--space-16) 0;
+    }
+    .about-stats__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-8);
+      text-align: center;
+    }
+    .stat-item { color: var(--color-white); }
+    .stat-item__number {
+      font-family: var(--font-display);
+      font-size: var(--text-5xl);
+      font-weight: 700;
+      color: var(--color-gold);
+      line-height: 1;
+      margin-bottom: var(--space-2);
+    }
+    .stat-item__label {
+      font-size: var(--text-sm);
+      color: rgba(255,255,255,0.65);
+      font-weight: 500;
+    }
+
+    .about-values {
+      padding: var(--space-20) 0;
+      background: var(--color-ivory);
+    }
+    .about-values__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-8);
+      margin-top: var(--space-12);
+    }
+    .value-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--dur-base), transform var(--dur-base);
+    }
+    .value-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+    .value-card__icon {
+      width: 56px; height: 56px;
+      border-radius: var(--radius-md);
+      background: var(--color-gold);
+      display: grid; place-items: center;
+      margin-bottom: var(--space-5);
+    }
+    .value-card__icon svg { width: 26px; height: 26px; stroke: var(--color-ink); }
+    .value-card h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 600;
+      margin-bottom: var(--space-3);
+    }
+    .value-card p {
+      font-size: var(--text-sm);
+      color: var(--color-ink-soft);
+      line-height: 1.8;
+    }
+
+    .about-team {
+      padding: var(--space-20) 0;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-6);
+      margin-top: var(--space-12);
+    }
+    .team-card {
+      text-align: center;
+    }
+    .team-card__img {
+      width: 100%; aspect-ratio: 1;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      margin-bottom: var(--space-4);
+      background: var(--color-surface);
+    }
+    .team-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .team-card:hover .team-card__img img { transform: scale(1.06); }
+    .team-card h4 { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; margin-bottom: 4px; }
+    .team-card p { font-size: var(--text-sm); color: var(--color-gold); font-weight: 500; }
+
+    @media (max-width: 768px) {
+      .about-hero h1 { font-size: var(--text-4xl); }
+      .about-story__grid { grid-template-columns: 1fr; }
+      .about-stats__grid { grid-template-columns: repeat(2, 1fr); }
+      .about-values__grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <button class="header__menu-btn" id="menuBtn" aria-label="فتح القائمة">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="index.html" class="header__logo">
+        <span class="logo-mark">M</span>
+        <span class="logo-text">MODA</span>
+      </a>
+      <nav class="header__nav" id="mainNav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">الرئيسية</a></li>
+          <li class="nav__item--dropdown">
+            <a href="products.html" class="nav__link">المنتجات
+              <svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+            </a>
+            <ul class="nav__dropdown">
+              <li><a href="products.html?cat=clothing">ملابس</a></li>
+              <li><a href="products.html?cat=shoes">أحذية</a></li>
+              <li><a href="products.html?cat=accessories">إكسسوارات</a></li>
+            </ul>
+          </li>
+          <li><a href="products.html?sale=1" class="nav__link">العروض</a></li>
+          <li><a href="about.html" class="nav__link active">من نحن</a></li>
+          <li><a href="contact.html" class="nav__link">تواصل معنا</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <a href="cart.html" class="action-btn cart-btn" aria-label="السلة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="about-hero">
+    <div class="container about-hero__content">
+      <span class="eyebrow">قصتنا</span>
+      <h1>نحن <em>MODA</em></h1>
+      <p>وجهتك الأولى للأزياء الراقية — نؤمن بأن الموضة ليست مجرد ملابس، بل هي تعبير عن شخصيتك وأسلوب حياتك.</p>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="about-story">
+    <div class="container about-story__grid">
+      <div class="about-story__img reveal">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80" alt="قصة MODA" loading="lazy" />
+      </div>
+      <div class="about-story__text reveal">
+        <span class="eyebrow">من نحن</span>
+        <h2>بدأنا بحلم،<br/>وأصبحنا علامة</h2>
+        <p>تأسس MODA عام 2018 بهدف واحد واضح: تقديم أجود أصناف الملابس والأحذية بأسعار تنافسية وتجربة تسوق لا مثيل لها.</p>
+        <p>انطلقنا من متجر صغير في قلب المدينة، واليوم نخدم أكثر من 50,000 عميل سعيد عبر المملكة العربية السعودية والخليج العربي، مع مجموعة تضم أكثر من 300 منتج مختار بعناية من كبرى الماركات العالمية والمحلية.</p>
+        <p>فريقنا من المتخصصين في عالم الموضة يعمل على مدار الساعة لضمان أن كل قطعة تصلك تعكس أعلى معايير الجودة والأناقة.</p>
+        <a href="products.html" class="btn btn--primary" style="margin-top: var(--space-4);">تصفح مجموعتنا</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="about-stats">
+    <div class="container about-stats__grid">
+      <div class="stat-item reveal">
+        <div class="stat-item__number">50K+</div>
+        <div class="stat-item__label">عميل سعيد</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-item__number">300+</div>
+        <div class="stat-item__label">منتج مختار</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-item__number">7</div>
+        <div class="stat-item__label">سنوات خبرة</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-item__number">98%</div>
+        <div class="stat-item__label">نسبة رضا العملاء</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="about-values">
+    <div class="container">
+      <div class="section-header" style="text-align:center;align-items:center;">
+        <span class="eyebrow">ما يميزنا</span>
+        <h2 class="section-title">قيمنا ومبادئنا</h2>
+      </div>
+      <div class="about-values__grid">
+        <div class="value-card reveal">
+          <div class="value-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>الجودة أولاً</h3>
+          <p>نختار كل منتج بعناية فائقة ونضمن أعلى معايير الجودة في كل قطعة. لا نساوم على رضاك.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>العميل قلبنا</h3>
+          <p>سعادة عملائنا هي أولويتنا القصوى. فريق خدمة العملاء متاح 24/7 للإجابة على كل استفساراتك.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>توصيل سريع</h3>
+          <p>نضمن وصول طلبك خلال 24 إلى 48 ساعة داخل المملكة. شحن مجاني للطلبات فوق 200 ريال.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="about-team section">
+    <div class="container">
+      <div class="section-header" style="text-align:center;align-items:center;">
+        <span class="eyebrow">الفريق</span>
+        <h2 class="section-title">العقول خلف MODA</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-card__img">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="سعد الأحمدي" loading="lazy" />
+          </div>
+          <h4>سعد الأحمدي</h4>
+          <p>المؤسس والرئيس التنفيذي</p>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-card__img">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" alt="نورا العتيبي" loading="lazy" />
+          </div>
+          <h4>نورا العتيبي</h4>
+          <p>مديرة التصميم والإبداع</p>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-card__img">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80" alt="فهد الزهراني" loading="lazy" />
+          </div>
+          <h4>فهد الزهراني</h4>
+          <p>مدير العمليات والمشتريات</p>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-card__img">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80" alt="ريم المالكي" loading="lazy" />
+          </div>
+          <h4>ريم المالكي</h4>
+          <p>مديرة تجربة العملاء</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="header__logo">
+          <span class="logo-mark">M</span>
+          <span class="logo-text">MODA</span>
+        </a>
+        <p>وجهتك الأولى للأزياء الراقية والموضة العصرية.</p>
+      </div>
+      <div class="footer__col">
+        <h4>الأقسام</h4>
+        <ul>
+          <li><a href="products.html?cat=clothing">ملابس</a></li>
+          <li><a href="products.html?cat=shoes">أحذية</a></li>
+          <li><a href="products.html?cat=accessories">إكسسوارات</a></li>
+          <li><a href="products.html?sale=1">تخفيضات</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>الشركة</h4>
+        <ul>
+          <li><a href="about.html">من نحن</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="#">وظائف</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 MODA. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

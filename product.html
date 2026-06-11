@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تفاصيل المنتج — MODA</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <button class="header__menu-btn" id="menuBtn" aria-label="فتح القائمة">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="index.html" class="header__logo">
+        <span class="logo-mark">M</span>
+        <span class="logo-text">MODA</span>
+      </a>
+      <nav class="header__nav" id="mainNav">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">الرئيسية</a></li>
+          <li><a href="products.html" class="nav__link active">المنتجات</a></li>
+          <li><a href="products.html?sale=1" class="nav__link">العروض</a></li>
+          <li><a href="about.html" class="nav__link">من نحن</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <button class="action-btn" aria-label="بحث">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <a href="cart.html" class="action-btn cart-btn" aria-label="السلة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <div class="container" style="padding-top: 100px; padding-bottom: 8px;">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">الرئيسية</a>
+      <span>›</span>
+      <a href="products.html">المنتجات</a>
+      <span>›</span>
+      <span id="pdpBreadcrumb">تفاصيل المنتج</span>
+    </nav>
+  </div>
+
+  <!-- PRODUCT DETAIL -->
+  <section class="pdp container" id="pdpSection">
+    <div class="pdp__gallery">
+      <div class="pdp__main-img-wrap">
+        <img id="pdpMainImg" src="" alt="" class="pdp__main-img" />
+        <span class="pdp__badge" id="pdpBadge" style="display:none">خصم</span>
+      </div>
+      <div class="pdp__thumbs" id="pdpThumbs"></div>
+    </div>
+
+    <div class="pdp__info">
+      <span class="pdp__category" id="pdpCategory"></span>
+      <h1 class="pdp__title" id="pdpTitle"></h1>
+
+      <div class="pdp__rating" id="pdpRating">
+        <div class="stars"></div>
+        <span>(24 تقييم)</span>
+      </div>
+
+      <div class="pdp__price" id="pdpPrice"></div>
+
+      <p class="pdp__desc" id="pdpDesc"></p>
+
+      <!-- Colors -->
+      <div class="pdp__option" id="pdpColorsWrap">
+        <h4>اللون: <span id="selectedColor"></span></h4>
+        <div class="pdp__colors" id="pdpColors"></div>
+      </div>
+
+      <!-- Sizes -->
+      <div class="pdp__option" id="pdpSizesWrap">
+        <h4>المقاس: <span id="selectedSize"></span></h4>
+        <div class="pdp__sizes" id="pdpSizes"></div>
+      </div>
+
+      <!-- Quantity -->
+      <div class="pdp__option">
+        <h4>الكمية</h4>
+        <div class="qty-control">
+          <button class="qty-btn" id="qtyMinus" aria-label="تقليل">−</button>
+          <input type="number" id="qtyInput" value="1" min="1" max="10" readonly />
+          <button class="qty-btn" id="qtyPlus" aria-label="زيادة">+</button>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="pdp__actions">
+        <button class="btn btn--primary btn--lg btn--full" id="addToCartBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          أضف إلى السلة
+        </button>
+        <button class="btn btn--ghost btn--lg" id="wishlistBtn" aria-label="أضف للمفضلة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+
+      <!-- Meta -->
+      <div class="pdp__meta">
+        <p><strong>الكود:</strong> <span id="pdpSku"></span></p>
+        <p><strong>التوافر:</strong> <span class="in-stock">متوفر في المخزن ✓</span></p>
+        <p><strong>الشحن:</strong> التوصيل خلال 2–4 أيام عمل</p>
+      </div>
+
+      <!-- Accordion -->
+      <div class="accordion" id="pdpAccordion">
+        <div class="accordion__item">
+          <button class="accordion__head">تفاصيل الخامة والمقاسات <span>+</span></button>
+          <div class="accordion__body">
+            <p id="pdpMaterial">100% قطن مصري فاخر. يُنصح بالغسيل على درجة حرارة 30°. مقاسات تتوافق مع الجدول القياسي الدولي.</p>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__head">سياسة الإرجاع والاستبدال <span>+</span></button>
+          <div class="accordion__body">
+            <p>إرجاع مجاني خلال 30 يومًا من تاريخ الاستلام. يجب أن يكون المنتج غير مستخدم وبعبوته الأصلية.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED PRODUCTS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">قد يعجبك أيضًا</span>
+        <h2 class="section-title">منتجات مشابهة</h2>
+      </div>
+      <div class="products-grid" id="relatedGrid"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="header__logo">
+          <span class="logo-mark">M</span>
+          <span class="logo-text">MODA</span>
+        </a>
+        <p>وجهتك الأولى للأزياء الراقية.</p>
+      </div>
+      <div class="footer__col">
+        <h4>الأقسام</h4>
+        <ul>
+          <li><a href="products.html?cat=clothing">ملابس</a></li>
+          <li><a href="products.html?cat=shoes">أحذية</a></li>
+          <li><a href="products.html?cat=accessories">إكسسوارات</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 MODA. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
